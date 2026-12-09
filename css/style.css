@@ -1,1 +1,1107 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
 
+/*
+   COINQUEST — style.css
+
+   TABLE OF CONTENTS
+   A. SHARED (used on every page)
+      1. Variables
+      2. Base (reset, body, headings, dark-page)
+      3. Header & Navigation
+      4. Footer
+      5. Layout (page-shell, intro, eyebrow, utilities)
+      6. Buttons
+      7. Forms
+      8. Image & Video Placeholders
+      9. Progress Bar Fill
+   B. PAGES
+      1. Home            (index.html)
+      2. Goal Setup      (goal-setup.html)
+      3. My Goals        (my-goals.html)
+      4. Goal Tracker    (goal-tracker.html)
+      5. Challenges      (challenges.html)
+      6. Recommendation  (recommendation.html)
+      7. About Us        (about.html)
+*/
+
+
+/*A. SHARED
+
+/*A1. Variables*/
+:root {
+    --navy: #211c68;
+    --deep: #292078;
+    --purple: #6948d8;
+    --violet: #7554df;
+    --lavender: #eeeaff;
+    --pale: #f7f5ff;
+    --gold: #ffbd35;
+    --ink: #211d62;
+    --muted: #69659a;
+    --line: #e4defe;
+    --cyan: #45c8dd;
+    --gutter: clamp(12px, 3vw, 48px); /* side margin: small on phones, a bit bigger on wide screens */
+}
+
+/*A2. Base*/
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* no sideways scrollbar on any device */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;          /* keeps the footer at the bottom of short pages */
+    flex-direction: column;
+    background: linear-gradient(135deg, #f6f3ff, #e9e4ff);
+    color: var(--ink);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    margin: 10px 0;
+    color: var(--navy);
+    font-family: 'Nunito', sans-serif;
+}
+
+h1 {
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.15;
+}
+
+/* Skip link (accessibility) */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    padding: 10px;
+    background: white;
+    z-index: 20;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* Dark pages (body class) */
+.dark-page {
+    background: linear-gradient(135deg, #f3efff, #e6e0ff);
+}
+
+.dark-page h1 {
+    color: white;
+}
+
+.dark-page .site-header .brand {
+    color: var(--navy);
+}
+
+/*A3. Header & Navigation*/
+/* Full-width bar that stays on screen while scrolling.
+   The side padding follows --gutter so it lines up with the page cards. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    min-height: 68px;
+    margin: 0;
+    padding: 8px var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 4px 18px #30247822;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+    font-family: 'Nunito', sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.coin {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px clamp(14px, 2vw, 32px);
+}
+
+/* Nav links + footer links share the same look */
+.site-header nav a,
+.site-footer a {
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* Nav text and spacing grow a little with the screen */
+.site-header nav a {
+    color: var(--ink);
+    font-size: clamp(12px, 0.5vw + 8px, 15px);
+}
+
+.site-footer a {
+    color: var(--gold);
+}
+
+.site-header nav a:hover,
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.site-header nav .active {
+    color: var(--purple);
+    font-weight: 800;
+}
+
+.nav-pill {
+    padding: 8px 15px;
+    border-radius: 18px;
+    background: var(--purple);
+    color: #fff !important;
+}
+
+/*A4. Footer*/
+.site-footer {
+    width: 100%;
+    margin: auto 0 0;
+    padding: 18px var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    background: linear-gradient(135deg, #211c68, #4a38a8);
+    color: #d8d1ff;
+    font-size: 12px;
+}
+
+/* Header + footer — mobile */
+@media (max-width: 650px) {
+    .site-header {
+        min-height: 0;
+        padding: 10px 14px;
+        gap: 6px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .site-header nav {
+        gap: 6px 12px;
+        justify-content: flex-start;
+    }
+
+    .site-header nav a,
+    .site-footer a {
+        font-size: 12px;
+    }
+
+    .nav-pill {
+        padding: 5px 11px;
+    }
+
+    .site-footer {
+        padding: 14px 18px;
+    }
+}
+
+/*A5. Layout (inner-page card, intro text, eyebrow tag, utilities)*/
+.page-shell {
+    width: calc(100% - 2 * var(--gutter));
+    margin: 35px auto 70px;
+    padding: clamp(26px, 3vw, 48px) clamp(19px, 3.5vw, 64px);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 45px #30247820;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f0ebff;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.intro {
+    margin: 8px 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Spacing helper */
+.compact {
+    margin: 15px 0;
+}
+
+/* Screen-reader-only text */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Layout — mobile */
+@media (max-width: 650px) {
+    .page-shell {
+        width: calc(100% - 24px);
+        margin: 18px auto 45px;
+        padding: 25px 19px;
+    }
+}
+
+/*A6. Buttons */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s, filter .15s;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+.button-purple {
+    background: var(--purple);
+    color: #fff;
+}
+
+.button-gold {
+    background: var(--gold);
+    color: #261d63;
+}
+
+.button-outline {
+    background: white;
+    border: 1.5px solid var(--purple);
+    color: var(--purple);
+}
+
+.button-small {
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+/*A7. Forms
+   (.feedback-card textarea is the About Us form — grouped here so it
+   shares the same input styling)
+*/
+.form-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 18px #33247b0b;
+}
+
+.form-card label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.form-card input,
+.feedback-card textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #dcd4ff;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    outline: none;
+}
+
+.form-card input:focus,
+.feedback-card textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #7655df20;
+}
+
+.form-card input::placeholder,
+.feedback-card textarea::placeholder {
+    color: #9993bd;
+}
+
+.form-card .button {
+    margin-top: 14px;
+}
+
+.status-message {
+    min-height: 16px;
+    margin: 8px 0 0;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+/* A8. Images & Videos*/
+/* Centered so a lone video or a pair never stretches across a huge screen:
+   a single video is at most 640px wide, a pair at most 960px. */
+.media-grid {
+    display: grid;
+    gap: 12px;
+    max-width: 640px;
+    margin: 20px auto 8px;
+}
+
+.media-grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 960px;
+}
+
+/* Images and videos are both 16:9, the same shape as the videos, so a video
+   fills its box with no dark bars and an image beside it is the same size. */
+.media-image,
+.media-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 13px;
+    box-shadow: 0 5px 15px #35247714;
+}
+
+/* Images: "contain" shows each picture whole (nothing cropped), whatever its
+   shape. Any leftover space is filled with a soft color instead of bars. */
+.media-image {
+    object-fit: contain;
+    background: #eeeaff;
+}
+
+/* Videos: the box has the same 16:9 shape as the video, so "contain"
+   shows the whole video with nothing cropped and no bars. */
+.media-video {
+    object-fit: contain;
+    border: 2px solid var(--gold);
+    background: #1b1555;
+}
+
+/* Images + video — small screens stack in one column */
+@media (max-width: 520px) {
+    .media-grid.two {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*A9. Progress Bar Fill
+   (the colored fill inside the bars on My Goals and Goal Tracker)*/
+.mini-progress span,
+.progress-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #3cc5d8, #7650df);
+}
+
+
+/*B. PAGES*/
+
+/*B1. HOME PAGE  (index.html)*/
+.home-layout {
+    position: relative;
+    width: calc(100% - 2 * var(--gutter));
+    min-height: 560px;
+    margin: 25px auto 70px;
+    padding: clamp(28px, 3vw, 48px) clamp(22px, 3.5vw, 64px) clamp(32px, 3.5vw, 56px);
+    border-radius: 24px;
+    background: linear-gradient(140deg, #272071, #6244c5);
+    color: white;
+    box-shadow: 0 18px 45px #24185d35;
+    overflow: hidden;
+}
+
+.home-layout .button-purple {
+    background: #7959df;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-copy {
+    max-width: 560px;
+    z-index: 1;
+}
+
+.hero h1 {
+    color: white;
+}
+
+.hero p {
+    max-width: 440px;
+    color: #eeeaff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.hero .eyebrow {
+    background: #ffffff20;
+    color: #ffcf5a;
+}
+
+/* Planet */
+.planet {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    margin: 15px 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #d9caff, #987be9 45%, #553db1 80%);
+    box-shadow: 0 0 45px #c9b8ff70;
+}
+
+.planet:after {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: 57px;
+    width: 180px;
+    height: 35px;
+    border: 2px solid #e3d8ff;
+    border-radius: 50%;
+    transform: rotate(-20deg);
+}
+
+/* Home — mobile */
+@media (max-width: 650px) {
+    .home-layout {
+        width: calc(100% - 24px);
+        min-height: 0;
+        margin: 12px auto 45px;
+        padding: 28px 22px;
+    }
+
+    .hero {
+        min-height: 190px;
+    }
+
+    .planet {
+        width: 90px;
+        height: 90px;
+        margin: 10px;
+    }
+
+    .planet:after {
+        left: -13px;
+        top: 35px;
+        width: 115px;
+    }
+}
+
+/* Home — small phones */
+@media (max-width: 390px) {
+    .hero {
+        display: block;
+    }
+
+    .planet {
+        position: absolute;
+        right: 5px;
+        top: 15px;
+        opacity: .6;
+    }
+
+    .hero-copy {
+        position: relative;
+    }
+}
+
+
+/* B2. GOAL SETUP PAGE  (goal-setup.html)
+   Uses shared: .page-shell, .eyebrow, .intro, .form-card, .button,
+                .status-message, .media-grid, .media-image, .media-video
+   (no page-specific rules yet — add them here)
+   */
+
+
+/* B3. MY GOALS PAGE  (my-goals.html) */
+.goals-list {
+    display: grid;
+    gap: 11px;
+}
+
+.goal-item {
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #3524770b;
+}
+
+.goal-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #72dce5, #fff);
+    color: var(--navy);
+    font-weight: 900;
+}
+
+.goal-item a {
+    color: var(--purple);
+    font-weight: 800;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.goal-item small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.goal-item .mini-progress {
+    height: 7px;
+    margin-top: 8px;
+    border-radius: 9px;
+    background: #e9e4fa;
+    overflow: hidden;
+}
+
+.goal-item .amount {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+.add-goal {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Goal reached: badge + Remove button */
+.goal-item.reached {
+    border-color: var(--cyan);
+}
+
+.goal-reached {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.goal-reached-text {
+    color: #0f6470;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* My Goals — small phones (the "remaining" amount moves under the name) */
+@media (max-width: 420px) {
+    .goal-item {
+        grid-template-columns: 42px 1fr;
+    }
+
+    .goal-item .amount {
+        grid-column: 2;
+        text-align: left;
+    }
+}
+
+
+/* B4. GOAL TRACKER PAGE  (goal-tracker.html)*/
+.progress-card {
+    padding: 16px;
+    border-radius: 16px;
+    background: #faf9ff;
+}
+
+.progress-visual {
+    position: relative;
+    height: 85px;
+    border: 1px solid #eee9ff;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fff, #f4f0ff);
+    overflow: hidden;
+}
+
+.progress-line {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 17px;
+    height: 45px;
+    border-bottom: 3px solid var(--purple);
+    border-radius: 0 0 50% 15%;
+    transform: skewY(-8deg);
+}
+
+.progress-bar {
+    height: 9px;
+    margin: 14px 0 10px;
+    border-radius: 10px;
+    background: #e5defb;
+    overflow: hidden;
+}
+
+/* Saved / Remaining / Progress boxes */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.stats div {
+    padding: 9px;
+    border-radius: 10px;
+    background: #eeeaff;
+    text-align: center;
+}
+
+.stats small,
+.stats strong {
+    display: block;
+}
+
+.stats small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stats strong {
+    margin-top: 3px;
+    color: var(--navy);
+    font-size: 16px;
+}
+
+/* "You reached your goal" panel (shown by script.js) */
+.goal-reached-card {
+    margin: 15px 0;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border: 1px solid #64d4e4;
+    border-radius: 16px;
+    background: #dff8fb;
+}
+
+.goal-reached-card[hidden] {
+    display: none;
+}
+
+.goal-reached-card strong {
+    color: #0f6470;
+}
+
+.goal-reached-card p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* "Add savings" inline form */
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inline-form input {
+    flex: 1;
+}
+
+.inline-form .button {
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Goal Tracker — mobile */
+@media (max-width: 650px) {
+    .inline-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .inline-form .button {
+        width: 100%;
+    }
+
+    .stats strong {
+        font-size: 13px;
+    }
+
+    .goal-reached-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+
+/*B5. CHALLENGES PAGE  (challenges.html)*/
+
+/* Weekly challenge cards */
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.challenge {
+    min-height: 112px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 13px;
+    background: #eeeaff;
+}
+
+.challenge small {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.challenge h2 {
+    margin: 4px 0;
+    font-size: 15px;
+}
+
+.challenge span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.challenge.done {
+    border: 1px solid #64d4e4;
+    background: #dff8fb;
+}
+
+.challenge.done span {
+    color: #17828f;
+    font-weight: 800;
+}
+
+.challenge.tip {
+    background: var(--gold);
+}
+
+.challenge.tip small,
+.challenge.tip h2,
+.challenge.tip span {
+    color: #282064;
+}
+
+/* Daily streak panel */
+.streak-panel {
+    margin: 20px 0;
+    padding: 19px;
+    border-radius: 17px;
+    background: linear-gradient(130deg, #292174, #5740b3);
+    color: white;
+}
+
+.streak-panel h2 {
+    margin: 7px 0;
+    color: white;
+}
+
+.streak-panel p {
+    margin: 5px 0;
+    color: #e5ddff;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.streak-panel .eyebrow {
+    background: #ffffff20;
+    color: #ffcf59;
+}
+
+.streak-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.flame {
+    color: var(--gold);
+}
+
+.streak-total {
+    min-width: 75px;
+    padding: 10px 16px;
+    border: 1px solid #ffffff35;
+    border-radius: 12px;
+    background: #ffffff1a;
+    text-align: center;
+}
+
+.streak-total strong,
+.streak-total small {
+    display: block;
+}
+
+.streak-total strong {
+    color: var(--gold);
+    font-size: 24px;
+}
+
+.streak-total small {
+    color: #eeeaff;
+    font-size: 10px;
+}
+
+.streak-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    margin: 18px 0 8px;
+}
+
+.streak-day {
+    padding: 9px 3px;
+    border: 1px solid #ffffff45;
+    border-radius: 10px;
+    background: #ffffff12;
+    color: #e9e3ff;
+    text-align: center;
+}
+
+.streak-day .day-dot {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    margin: 0 auto 6px;
+    border: 1px dashed #c7baff;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.streak-day.lit {
+    border-color: #ffcf68;
+    background: #ffbd35;
+    color: #2a206d;
+}
+
+.streak-day.lit .day-dot {
+    border: 0;
+    background: #fff1c8;
+    color: #4a348f;
+}
+
+.streak-day small {
+    display: block;
+    font-size: 10px;
+}
+
+.streak-caption {
+    font-size: 11px !important;
+}
+
+/* Challenges — mobile */
+@media (max-width: 650px) {
+    .challenge-grid {
+        gap: 8px;
+    }
+
+    .challenge {
+        padding: 11px;
+    }
+
+    .streak-days {
+        gap: 4px;
+    }
+
+    .streak-day {
+        padding: 7px 1px;
+    }
+
+    .streak-day small {
+        font-size: 9px;
+    }
+}
+
+
+/*B6. RECOMMENDATION PAGE  (recommendation.html)*/
+.recommend-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0 8px;
+}
+
+.recommend-option {
+    padding: 15px 8px;
+    border-radius: 13px;
+    background: #eeeaff;
+    text-align: center;
+}
+
+.recommend-option small,
+.recommend-option strong {
+    display: block;
+}
+
+.recommend-option small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.recommend-option strong {
+    margin-top: 4px;
+    color: var(--navy);
+    font-size: 22px;
+}
+
+.recommend-option.selected {
+    background: var(--purple);
+    transform: translateY(-3px);
+}
+
+.recommend-option.selected small,
+.recommend-option.selected strong {
+    color: white;
+}
+
+/* Recommendation — small phones */
+@media (max-width: 390px) {
+    .recommend-results {
+        gap: 6px;
+    }
+
+    .recommend-option {
+        padding: 12px 4px;
+    }
+
+    .recommend-option strong {
+        font-size: 18px;
+    }
+}
+
+/*B7. ABOUT US PAGE  (about.html)*/
+.about-shell {
+    background: linear-gradient(145deg, #282173, #6044bd);
+    color: #fff;
+}
+
+.about-shell h1,
+.about-shell h2 {
+    color: #fff;
+}
+
+.about-shell > p {
+    color: #eeeaff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.about-shell .eyebrow {
+    background: #ffffff20;
+    color: #ffce58;
+}
+
+.about-shell .media-image {
+    border: 1px solid #ffffff45;
+    background: #ffffff12;
+    box-shadow: none;
+}
+
+/* "How to use" + "Help / Comments" cards */
+.how-card,
+.feedback-card {
+    margin: 14px 0;
+    padding: 16px;
+    border: 1px solid #ffffff45;
+    border-radius: 14px;
+    background: #ffffff18;
+}
+
+.how-card h2,
+.feedback-card h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.how-card ol {
+    margin: 0;
+    padding-left: 22px;
+    color: #f2efff;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.feedback-card textarea {
+    resize: vertical;
+}
+
+.feedback-card .button {
+    margin-top: 10px;
+}
